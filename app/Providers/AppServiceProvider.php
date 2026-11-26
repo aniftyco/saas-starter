@@ -9,8 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
-use TailwindMerge\Contracts\TailwindMergeContract;
-use TailwindMerge\TailwindMerge;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,10 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Register Tailwind Merge
-        $this->app->singleton(TailwindMergeContract::class, function () {
-            return TailwindMerge::instance();
-        });
+        //
     }
 
     /**

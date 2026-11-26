@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Str;
-
 return [
 
     /*
@@ -112,6 +110,20 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'saas-starter')).'-cache-'),
+    'prefix' => env('CACHE_PREFIX', env('APP_NAME').':cache:'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Serializable Classes
+    |--------------------------------------------------------------------------
+    |
+    | This option controls whether PHP object serialization is allowed in the
+    | cache. When set to false, only scalar values and arrays are permitted.
+    | You may provide an array of allowed classes if you need to cache
+    | objects while still preventing arbitrary deserialization attacks.
+    |
+    */
+
+    'serializable_classes' => false,
 
 ];

@@ -1,8 +1,6 @@
 <?php
 
 use SoloTerm\Solo\Commands\Command;
-use SoloTerm\Solo\Commands\EnhancedTailCommand;
-use SoloTerm\Solo\Commands\MakeCommand;
 use SoloTerm\Solo\Hotkeys;
 use SoloTerm\Solo\Themes;
 
@@ -46,26 +44,17 @@ return [
     |
     */
     'commands' => [
-        'Make' => MakeCommand::make(),
-        'Vite' => Command::from('npx vite'),
-        'Logs' => EnhancedTailCommand::file(storage_path('logs/laravel.log')),
+        'Logs' => 'tail -n 100 -f '.storage_path('logs/laravel.log'),
+        'Vite' => 'npm start --silent',
 
         // Lazy commands do no automatically start when Solo starts.
-        'Queue' => Command::from('php artisan queue:listen --tries=1 --timeout=0')->lazy(),
-        'Reverb' => Command::from('php artisan reverb:start --debug')->lazy(),
-        'Scheduler' => Command::from('php artisan schedule:work')->lazy(),
         'Dumps' => Command::from('php artisan solo:dumps')->lazy(),
+        'HTTP' => Command::from('php artisan serve')->lazy(),
+        'Queue' => Command::from('php artisan queue:listen --tries=1')->lazy(),
+        'Scheduler' => Command::from('php artisan schedule:work')->lazy(),
         'Pint' => Command::from('./vendor/bin/pint --ansi')->lazy(),
-        'Tests' => Command::from('php artisan test --colors=always')->withEnv(['APP_ENV' => 'testing'])->lazy(),
+        'Tests' => Command::from('php artisan test --colors=always')->lazy(),
     ],
-
-    /**
-     * By default, we prefer to use GNU Screen as an intermediary between Solo
-     * and the underlying process. This helps us with many issues, including
-     * PTY and some ANSI rendering things. Not all environments have Screen,
-     * so you can turn it off for a slightly degraded experience.
-     */
-    'use_screen' => (bool) env('SOLO_USE_SCREEN', true),
 
     /*
     |--------------------------------------------------------------------------

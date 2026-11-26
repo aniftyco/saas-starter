@@ -14,9 +14,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
-use NiftyCo\Attachments\Attachment;
-use NiftyCo\Attachments\Casts\AsAttachment;
-use NiftyCo\Attachments\Concerns\HasAttachmentCleanup;
 
 /**
  * Properties
@@ -26,8 +23,7 @@ use NiftyCo\Attachments\Concerns\HasAttachmentCleanup;
  * @property string $email
  * @property string $password
  * @property ?string $remember_token
- * @property ?Attachment $avatar
- * @property UserRole $role
+ *@property UserRole $role
  * @property ?Carbon $confirmed_at
  * @property ?Carbon $created_at
  * @property ?Carbon $updated_at
@@ -39,7 +35,7 @@ use NiftyCo\Attachments\Concerns\HasAttachmentCleanup;
 class User extends Model implements AuthenticatableContract, AuthorizableContract
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use Authenticatable, Authorizable, HasAttachmentCleanup, HasFactory, HasUuids, Notifiable, SoftDeletes;
+    use Authenticatable, Authorizable, HasFactory, HasUuids, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are guarded from mass assignment.
@@ -69,7 +65,6 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
             'confirmed_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
-            'avatar' => AsAttachment::class,
         ];
     }
 

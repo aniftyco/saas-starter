@@ -15,12 +15,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
 
             $table->string('name');
-            $table->string('email')->index();
+            $table->string('email')->unique();
             $table->string('password');
             $table->rememberToken();
-
-            $table->attachment('avatar');
-            $table->string('role');
 
             $table->timestamp('confirmed_at')->nullable();
             $table->timestamps();

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Str;
+
 return [
 
     /*
@@ -125,7 +127,10 @@ return [
     |
     */
 
-    'cookie' => env('SESSION_COOKIE', 'saas-starter'),
+    'cookie' => env(
+        'SESSION_COOKIE',
+        Str::slug((string) env('APP_NAME', 'saas-starter')).':session:'
+    ),
 
     /*
     |--------------------------------------------------------------------------
@@ -208,5 +213,20 @@ return [
     */
 
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Session Serialization
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the serialization format used for session data.
+    | By default, Laravel uses JSON serialization for improved security.
+    | The "php" option uses native PHP serialization if needed.
+    |
+    | Supported: "json", "php"
+    |
+    */
+
+    'serialization' => 'json',
 
 ];

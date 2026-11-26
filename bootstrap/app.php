@@ -10,6 +10,7 @@ return Application::configure(basePath: dirname(__DIR__))
             base_path('routes/web.php'),
         ],
         commands: base_path('routes/console.php'),
+        channels: base_path('routes/channels.php'),
         health: '/healthz',
     )
     ->withMiddleware(function (Middleware $middleware): void {
